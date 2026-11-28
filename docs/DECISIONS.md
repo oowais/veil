@@ -624,3 +624,14 @@ Asked for: polish only, no new features. Ten changes:
 10. **Selection sheet** says which engine is translating ("Loading Hy-MT2, this takes a few
    seconds…"). Scroll position already survives rotation, nothing to do there.
 
+
+## D-067 — Share one image to Veil; it opens in photo mode (2026-11-28)
+GitHub issue #1: an image could not be shared to Veil. `MainActivity` now has an `ACTION_SEND`
+filter for `image/*` (a single image only; no `ACTION_SEND_MULTIPLE`, user's call). The shared URI
+(`EXTRA_STREAM`, else the first ClipData item) goes to `PhotoSession.open` as a picked photo, and
+the app starts on the Photo tab: the same screen and flow as "Choose photo" (OCR, translation with
+the selected engine, zoom, rotate, select part, share, save translated). No separate activity or
+overlay. Only on the first `onCreate`, so turning the phone doesn't reload it (D-059 keeps it).
+Works without the assistant role or the accessibility service. No image in the intent or an
+unreadable file (gone, not an image, no read grant) shows a message on the Photo tab; a file that
+can't be opened clears the previous photo so it isn't mistaken for the shared one.

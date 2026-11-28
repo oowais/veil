@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-10-20. Update this file in the same commit as any change that moves work forward.
+Last updated: 2026-11-28. Update this file in the same commit as any change that moves work forward.
 
 ## Where things stand
 
@@ -45,6 +45,14 @@ page. Default for new installs. Check on the phone: Models → Firefox Translati
 CDN may cut the download, tap Resume), pick it, swipe on a German page (log: `BERGAMOT loaded in`,
 `done: … all after`), compare with OPUS-MT on the same page; photo mode with it; memory (Veil should
 stay alive with OCR too). If it crashes, logcat tag `VeilBergamot` / the activity log.
+
+## Share an image (2026-11-28, not on a device yet, D-067, issue #1)
+
+Veil is in the share sheet for one image; it opens on the Photo tab like a picked photo. Builds,
+lint and tests pass. Check on the phone: Gallery / Files / Chrome → share one German image → Veil →
+Photo tab translates it (zoom, rotate, select part, share, save work); same with Veil not the
+assistant and the accessibility service off; turn the phone (photo stays, no reload); share from an
+app whose file then disappears (message, no crash); several images selected → Veil not offered.
 
 ## UX polish batch (2026-10-23, emulator only, D-066)
 

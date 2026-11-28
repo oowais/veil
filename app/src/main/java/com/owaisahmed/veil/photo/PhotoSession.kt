@@ -98,7 +98,17 @@ object PhotoSession {
             area = part
             try {
                 status = "Opening photo…"
-                val bmp = load()
+                val bmp = try {
+                    load()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // A shared or picked file that is gone, not an image, or not readable by Veil (D-067).
+                    PipelineLog.log("photo: can't open: ${e::class.simpleName}: ${e.message}")
+                    photo = null
+                    error = "Couldn't open this image. It may have been moved, or the app that shared it doesn't allow reading it."
+                    return@launch
+                }
                 photo = bmp
                 fromCamera = camera
                 status = "Reading text…"
